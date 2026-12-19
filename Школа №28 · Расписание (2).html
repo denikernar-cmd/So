@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Школа №28 · Расписание</title><meta name="claude:search" content="Сайт школы №28 в Шымкенте: расписание уроков по классам, кабинеты, интерактивная карта школы, погода и объявления. Ученики смотрят без входа, администратор правит расписание. Есть темы оформления: Frutiger Aero, Acid Graphix, Y2K, Vaporwave, терминал, брутализм."><style id="css">
+*{box-sizing:border-box}
+:root{--bgc:#9ad;--bgi:none;--fg:#123;--card:#fff9;--bd:1px solid #fff;--acc:#18f;--acc2:#3d7;--r:16px;--f:system-ui,sans-serif;--sh:none;--btn:#18f;--btnfg:#fff;--tt:none}
+[data-theme=aero]{--bgc:#8fd8ff;--bgi:radial-gradient(circle at 12% 18%,#fffb 0 38px,#0000 40px),radial-gradient(circle at 88% 62%,#fff8 0 70px,#0000 72px),radial-gradient(circle at 70% 12%,#fff7 0 22px,#0000 24px),linear-gradient(160deg,#5fc3ff,#b9f2d6 60%,#eaffb5);--fg:#0b3a5b;--card:#ffffff8c;--bd:1px solid #fffd;--acc:#1e8cff;--acc2:#37d67a;--r:20px;--f:"Segoe UI",Verdana,sans-serif;--sh:0 8px 24px #0059a040,inset 0 1px 0 #fff;--btn:linear-gradient(#a5e0ff,#1e8cff 55%,#0a74e6);--btnfg:#fff}
+[data-theme=acid]{--bgc:#0a0a0a;--bgi:repeating-linear-gradient(135deg,#0000 0 18px,#c6ff0014 18px 20px);--fg:#f1ffb0;--card:#141414;--bd:2px solid #c6ff00;--acc:#c6ff00;--acc2:#ff2bd6;--r:0;--f:"Arial Black",Impact,sans-serif;--sh:5px 5px 0 #ff2bd6;--btn:#c6ff00;--btnfg:#000;--tt:uppercase}
+[data-theme=vapor]{--bgc:#2b0a4a;--bgi:linear-gradient(180deg,#1a0536,#7a1fa2 55%,#ff6ec7 80%,#00e5ff);--fg:#fff;--card:#1a053a99;--bd:1px solid #ff6ec7;--acc:#00e5ff;--acc2:#ff6ec7;--r:10px;--f:"Trebuchet MS",sans-serif;--sh:0 0 18px #ff6ec788;--btn:linear-gradient(90deg,#ff6ec7,#00e5ff);--btnfg:#1a0536}
+[data-theme=y2k]{--bgc:#c9ccd8;--bgi:linear-gradient(135deg,#f4f6ff,#b4b9cc 45%,#eef0fa 70%,#9aa0b8);--fg:#1c1f33;--card:linear-gradient(#fff,#d5d9e8);--bd:2px solid #8a90a8;--acc:#5a6cff;--acc2:#ff5ab0;--r:12px;--f:Verdana,Tahoma,sans-serif;--sh:inset 0 2px 0 #fff,0 3px 0 #7a8098;--btn:linear-gradient(#e9ecff,#a9b0d4);--btnfg:#1c1f33}
+[data-theme=terminal]{--bgc:#000;--bgi:none;--fg:#33ff66;--card:#021a08;--bd:1px solid #33ff66;--acc:#33ff66;--acc2:#ffd400;--r:0;--f:"Courier New",monospace;--sh:0 0 10px #33ff6655;--btn:#33ff66;--btnfg:#000}
+[data-theme=brutal]{--bgc:#fff3c4;--bgi:none;--fg:#000;--card:#fff;--bd:3px solid #000;--acc:#ff5a36;--acc2:#2d6bff;--r:0;--f:"Helvetica Neue",Arial,sans-serif;--sh:5px 5px 0 #000;--btn:#ff5a36;--btnfg:#000;--tt:uppercase}
+html{padding-top:env(safe-area-inset-top,0)}
+body{margin:0;min-height:100vh;background-color:var(--bgc);background-image:var(--bgi);background-attachment:fixed;color:var(--fg);font-family:var(--f);text-transform:var(--tt)}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px calc(90px + env(safe-area-inset-bottom,0))}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+h1{margin:0;font-size:1.6rem;color:var(--acc)}h2{margin:.2em 0 .5em;font-size:1.1rem}small{opacity:.8}
+.card{background:var(--card);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:12px;margin:10px 0;backdrop-filter:blur(8px)}
+.wx{background:var(--card);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:6px 12px;font-size:1.05rem;text-align:right}
+nav,.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+button,select,input,textarea{font:inherit;color:var(--fg);background:var(--card);border:var(--bd);border-radius:calc(var(--r)/1.6);padding:7px 11px;text-transform:inherit}
+button{cursor:pointer;background:var(--card);box-shadow:var(--sh)}
+button.on,.go{background:var(--btn);color:var(--btnfg);font-weight:700}
+input,textarea{width:100%}
+.les{display:grid;grid-template-columns:2.2em 6.6em 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed #8884}
+.les:last-child{border:0}.les.now{background:var(--acc);color:var(--btnfg);border-radius:8px;padding-inline:8px}
+.n{font-weight:800;color:var(--acc2)}.now .n{color:inherit}.t{font-size:.8rem;opacity:.85}
+.rb{background:var(--btn);color:var(--btnfg);border-radius:8px;padding:3px 9px;font-weight:700}
+svg{width:100%;height:auto;display:block}
+.zn rect{fill:var(--zc);fill-opacity:.4;stroke:var(--zc);stroke-width:3;cursor:pointer}.zn text{fill:var(--fg);font-size:14px;font-weight:700;text-anchor:middle;pointer-events:none;text-transform:none}
+.zn.sel rect{fill-opacity:.8}.hall2{fill:var(--card);stroke:var(--fg);stroke-dasharray:4 4;opacity:.5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g8{display:grid;grid-template-columns:2em 1fr 5em;gap:6px;align-items:center;margin:4px 0}
+.save{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0));background:var(--card);border-top:var(--bd);display:flex;gap:10px;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.toast{position:fixed;top:calc(10px + env(safe-area-inset-top,0));left:50%;transform:translateX(-50%);background:var(--btn);color:var(--btnfg);padding:8px 16px;border-radius:999px;z-index:9}
+@media(max-width:480px){.les{grid-template-columns:1.8em 5.8em 1fr auto;font-size:.92rem}}
+</style></head><body><div id="root"></div><script id="data" type="application/json">{}</script><script id="app">
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DAYS=['Пн','Вт','Ср','Чт','Пт'],FULL=['Понедельник','Вторник','Среда','Четверг','Пятница'];
+const THEMES={aero:'Frutiger Aero',acid:'Acid Graphix',vapor:'Vaporwave',y2k:'Y2K Chrome',terminal:'Терминал',brutal:'Брутализм'};
+const emptyWeek=()=>Array.from({length:5},()=>Array.from({length:8},()=>({s:'',r:''})));
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem('s28_'+k);localStorage.setItem('s28_'+k,v)}catch(e){return null}};
+function seed(){
+ const L=(s,r)=>({s,r}),E=()=>L('','');
+ const w=[
+ [L('Қ. тарих','25'),L('Биология','5'),L('Шетел тілі','42/21'),L('География','15'),L('Информ ЖИ','2/42'),L('Шетел тілі (т)','21'),L('Қазақ тілі (т)','10'),E()],
+ [L('БЭД','22'),L('Алгебра АБ','15'),L('Орыс тілі мен әдебиеті','13'),L('Қазақ тілі','10'),L('Химия','18'),L('Қ. тарих','8'),L('Шетел тілі','20'),E()],
+ [L('Биология','16'),L('Д/ш','СЗ'),L('Қазақ тілі','10'),L('Алгебра АБ','15'),L('Шетел тілі','21'),L('Химия','22'),E(),E()],
+ [L('Орыс тілі (т)','13'),L('Д. тарих','8'),L('Д/ш','СЗ'),L('Алгебра АБ','15'),L('Қазақ әдебиеті','10'),L('География','8'),L('ЗТ','10'),E()],
+ [L('Д/ш','СЗ'),L('Орыс тілі мен әдебиеті','13'),L('Геометрия','15'),L('Қазақ әдебиеті','11'),L('Д. тарих','8'),L('Шетел тілі','21'),L('ЖҚ',''),E()]];
+ return{classes:['11В'],lessons:{'11В':w},zones:[{id:'adult',n:'Взрослый корпус',c:'#2a7de1',rooms:[]},{id:'kids',n:'Детский корпус',c:'#888',rooms:[]},{id:'gym',n:'Спортзал',c:'#e03030',rooms:['СЗ']},{id:'food',n:'Столовая',c:'#f0b400',rooms:[]}],bells:['08:00-08:45','08:55-09:40','09:50-10:35','10:50-11:35','11:45-12:30','12:40-13:25','13:35-14:20','14:30-15:15'],weather:{t:'-2',c:'☁️',n:'Облачно'},ann:'Расписание 11 В. Время звонков и кабинеты по корпусам уточняет администрация.',theme:'aero'};
+}
+let D;try{D=JSON.parse($('#data').textContent)}catch(e){D={}}
+if(!D.classes)D=seed();
+const wd=(new Date().getDay()+6)%7;
+const st={tab:'sch',cls:ls('cls')||D.classes[0],acls:D.classes[0],day:wd<5?wd:0,aday:0,zone:null,admin:false,dirty:false};
+if(!D.lessons[st.cls])st.cls=D.classes[0];
+const theme=()=>THEMES[ls('theme')]?ls('theme'):(THEMES[D.theme]?D.theme:'aero');
+const dirty=()=>{st.dirty=true;const e=$('#dirty');if(e)e.hidden=false};
+function nowIdx(){const n=new Date(),m=n.getHours()*60+n.getMinutes();if((n.getDay()+6)%7!==st.day)return-1;return D.bells.findIndex(b=>{const x=b.match(/(\d+):(\d+)\D+(\d+):(\d+)/);return x&&m>=+x[1]*60+ +x[2]&&m<=+x[3]*60+ +x[4]})}
+const tm=i=>esc(D.bells[i]||'');
+const dayTabs=(k,cur)=>`<div class=row>${DAYS.map((d,i)=>`<button data-a="${k}" data-v="${i}" class="${i==cur?'on':''}">${d}</button>`).join('')}</div>`;
+function sch(){
+ const c=st.cls,ni=nowIdx();
+ let h=(D.classes.length>1?`<div class=row><select data-f=cls>${D.classes.map(x=>`<option ${x==c?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`:'')+dayTabs('day',st.day);
+ const ls_=(D.lessons[c]?.[st.day]||[]).map((l,i)=>({...l,i})).filter(l=>l.s||l.r);
+ h+=`<div class=card><h2>${FULL[st.day]} · ${esc(c)}</h2>`+(ls_.length?ls_.map(l=>`<div class="les ${l.i==ni?'now':''}"><span class=n>${l.i+1}</span><span class=t>${tm(l.i)}</span><span>${esc(l.s)}</span>${l.r?`<button class=rb data-a=room data-v="${esc(l.r)}">${/^\\d/.test(l.r)?'каб. ':''}${esc(l.r)}</button>`:'<span></span>'}</div>`).join(''):'<p>Уроков нет 🎉</p>')+'</div>';
+ return h;
+}
+const rp=r=>String(r).split('/').map(x=>x.trim());
+const zoneOf=r=>D.zones.find(z=>rp(r).some(x=>z.rooms.includes(x)));
+function map(){
+ const P={adult:[13,10,60,278],kids:[135,168,70,217],gym:[255,143,122,40],food:[255,230,122,50]};
+ let h='<div class=card><svg viewBox="0 0 400 400"><rect class=hall2 x=73 y=195 width=62 height=50 /><rect class=hall2 x=205 y=192 width=50 height=48 /><rect class=hall2 x=255 y=183 width=122 height=47 />';
+ D.zones.forEach(z=>{const p=P[z.id];if(!p)return;const[x,y,w,q]=p,cx=x+w/2,cy=y+q/2;h+=`<g class="zn ${z.id==st.zone?'sel':''}" style="--zc:${z.c}" data-a=zone data-v="${z.id}"><rect x=${x} y=${y} width=${w} height=${q} rx=3 /><text x=${cx} y=${cy+4} ${q>w?`transform="rotate(-90 ${cx} ${cy})"`:''}>${esc(z.n)}</text></g>`});
+ h+=`</svg><small>Нажми на здание${st.admin?', чтобы указать его кабинеты':', чтобы увидеть, какие уроки там идут'}.</small></div>`;
+ const z=D.zones.find(x=>x.id==st.zone);
+ if(z){
+  const it=[];D.classes.forEach(c=>(D.lessons[c]?.[st.day]||[]).forEach((l,i)=>{if(l.r&&rp(l.r).some(x=>z.rooms.includes(x)))it.push({c,i,l})}));it.sort((a,b)=>a.i-b.i);
+  h+=`<div class=card><h2>${esc(z.n)}</h2><small>Кабинеты: ${z.rooms.length?esc(z.rooms.join(', ')):'пока не указаны'}</small>${dayTabs('day',st.day)}`+(it.length?it.map(o=>`<div class=les style="grid-template-columns:2em 6.6em 1fr auto"><span class=n>${o.i+1}</span><span class=t>${tm(o.i)}</span><span>${esc(o.l.s)}${D.classes.length>1?' · '+esc(o.c):''}</span><span class=rb>${esc(o.l.r)}</span></div>`).join(''):'<p>В этот день занятий здесь нет.</p>');
+  if(st.admin)h+=`<h2>Админ</h2><input data-f=zname data-k="${z.id}" value="${esc(z.n)}"><p><small>Кабинеты этого здания через запятую:</small></p><input data-f=zrooms data-k="${z.id}" value="${esc(z.rooms.join(', '))}">`;
+  h+='</div>';
+ }
+ if(st.admin){const u=new Set();D.classes.forEach(c=>D.lessons[c].forEach(d=>d.forEach(l=>{if(l.r)rp(l.r).forEach(x=>{if(!D.zones.some(z=>z.rooms.includes(x)))u.add(x)})})));if(u.size)h+=`<div class=card><small>Кабинеты без здания: <b>${esc([...u].join(', '))}</b>. Нажми на здание и впиши их.</small></div>`}
+ return h;
+}
+function adm(){
+ const c=st.acls,d=st.aday,w=D.weather;
+ let h=`<div class=card><h2>Уроки класса</h2><div class=row><select data-f=acls>${D.classes.map(x=>`<option ${x==c?'selected':''}>${esc(x)}</option>`).join('')}</select><button data-a=delcls>Удалить класс</button></div>${dayTabs('aday',d)}`;
+ (D.lessons[c]?.[d]||[]).forEach((l,i)=>{h+=`<div class=g8><span class=n>${i+1}</span><input data-f=les data-k="${esc(c)}|${d}|${i}|s" value="${esc(l.s)}" placeholder="Предмет"><input data-f=les data-k="${esc(c)}|${d}|${i}|r" value="${esc(l.r)}" placeholder="Каб."></div>`});
+ h+=`<div class=row><input id=nc placeholder="Новый класс, напр. 6Б" style="flex:1"><button data-a=addcls>Добавить</button></div></div>`;
+ h+=`<div class=card><h2>Звонки</h2>${D.bells.map((b,i)=>`<div class=g8 style="grid-template-columns:2em 1fr"><span class=n>${i+1}</span><input data-f=bell data-k=${i} value="${esc(b)}"></div>`).join('')}</div>`;
+ h+=`<div class=card><h2>Погода (вручную)</h2><div class=g2><input data-f=wt value="${esc(w.t)}" placeholder="Темп., напр. +5"><input data-f=wc value="${esc(w.c)}" placeholder="Эмодзи ☀️"></div><input data-f=wn value="${esc(w.n)}" placeholder="Описание" style="margin-top:6px"><h2>Объявление</h2><textarea data-f=ann rows=2>${esc(D.ann)}</textarea><h2>Тема по умолчанию</h2><select data-f=dth>${Object.entries(THEMES).map(([k,v])=>`<option value=${k} ${k==D.theme?'selected':''}>${v}</option>`).join('')}</select></div>`;
+ return h;
+}
+function render(){
+ const th=theme();document.documentElement.dataset.theme=th;const w=D.weather;
+ let h=`<div class=wrap><header><div><h1>Школа №28</h1><small>г. Шымкент · расписание</small></div><div class=wx>${esc(w.c)} <b>${esc(w.t)}°</b><br><small>${esc(w.n)}</small></div></header>`;
+ if(D.ann)h+=`<div class="card ann">📢 ${esc(D.ann)}</div>`;
+ const T=[['sch','Расписание'],['map','Карта']];if(st.admin)T.push(['adm','Админ']);
+ h+=`<nav>${T.map(([k,v])=>`<button data-a=tab data-v=${k} class="${st.tab==k?'on':''}">${v}</button>`).join('')}<select data-f=theme>${Object.entries(THEMES).map(([k,v])=>`<option value=${k} ${k==th?'selected':''}>🎨 ${v}</option>`).join('')}</select></nav>`;
+ h+=st.tab=='map'?map():st.tab=='adm'&&st.admin?adm():sch();
+ h+='</div>';
+ if(st.admin)h+=`<div class=save><span id=dirty ${st.dirty?'':'hidden'}>Есть несохранённые правки</span><button class=go data-a=save>💾 Сохранить для всех</button></div>`;
+ $('#root').innerHTML=h;
+}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3000)}
+function build(){
+ const js=JSON.stringify(D).replace(/</g,'\\u003c'),css=$('#css').textContent,app=$('#app').textContent,meta=document.querySelector('meta[name="claude:search"]').content;
+ return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Школа №28 · Расписание</title><meta name="claude:search" content="'+esc(meta)+'"><style id="css">'+css+'</style></head><body><div id="root"></div><script id="data" type="application/json">'+js+'<\/script><script id="app">'+app+'<\/script></body></html>';
+}
+async function save(){
+ try{const a=await claude.use('artifact');if(!a){toast('Сохранение недоступно');return}await a.publish(build())}
+ catch(e){toast(e&&e.code=='conflict'?'Кто-то уже сохранил, страница обновится':'Не удалось сохранить')}
+}
+const root=$('#root');
+root.onclick=e=>{
+ const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+ if(a=='tab')st.tab=v;
+ else if(a=='day')st.day=+v;
+ else if(a=='aday')st.aday=+v;
+ else if(a=='zone'){st.zone=v;st.tab='map'}
+ else if(a=='room'){const z=zoneOf(v);st.zone=z?z.id:null;st.tab='map'}
+ else if(a=='save'){save();return}
+ else if(a=='addcls'){const n=$('#nc').value.trim();if(n&&!D.lessons[n]){D.classes.push(n);D.lessons[n]=emptyWeek();st.acls=n;dirty()}}
+ else if(a=='delcls'){if(D.classes.length>1){D.classes=D.classes.filter(x=>x!=st.acls);delete D.lessons[st.acls];st.acls=D.classes[0];if(!D.lessons[st.cls])st.cls=D.classes[0];dirty()}}
+ render();
+};
+root.onchange=e=>{
+ const t=e.target,f=t.dataset.f,k=t.dataset.k;if(!f)return;const v=t.value;
+ if(f=='cls'){st.cls=v;ls('cls',v)}
+ else if(f=='theme'){ls('theme',v)}
+ else if(f=='acls')st.acls=v;
+ else if(f=='les'){const[c,d,i,p]=k.split('|');D.lessons[c][+d][+i][p]=v;dirty();return}
+ else if(f=='bell'){D.bells[+k]=v;dirty();return}
+ else if(f=='wt'){D.weather.t=v;dirty();return}
+ else if(f=='wc'){D.weather.c=v;dirty();return}
+ else if(f=='wn'){D.weather.n=v;dirty();return}
+ else if(f=='ann'){D.ann=v;dirty();return}
+ else if(f=='dth'){D.theme=v;dirty()}
+ else if(f=='zname'){D.zones.find(x=>x.id==k).n=v;dirty()}
+ else if(f=='zrooms'){D.zones.find(x=>x.id==k).rooms=v.split(',').map(x=>x.trim()).filter(Boolean);dirty()}
+ render();
+};
+render();
+(async()=>{try{const u=await claude.use('user');if(u&&await u.canEdit()){st.admin=true;render()}}catch(e){}})();
+</script></body></html>
